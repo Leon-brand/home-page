@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>León Velasco | Front-End Developer</title>
+    <link rel="icon" type="image/x-icon" href="./assets/imgs/lion.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="styles.css">
+   <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-300 font-sans antialiased selection:bg-indigo-500 selection:text-white overflow-x-hidden">
+
+    <!-- Background Effects -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-[128px] opacity-20 animate-blob"></div>
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-indigo-600 rounded-full mix-blend-multiply filter blur-[128px] opacity-20 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-pink-600 rounded-full mix-blend-multiply filter blur-[128px] opacity-20 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <main class="relative z-10">
+        <div class="language-toggle fixed top-4 right-4 z-50">
+    <button 
+        id="btn-en"
+        class="px-3 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg
+            font-semibold transition-all shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40
+            transform hover:scale-105 active:scale-95">
+            English
+    </button>
+        <button 
+        id="btn-es"
+        class="px-3 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg
+            font-semibold transition-all shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40
+            transform hover:scale-105 active:scale-95">
+            Español
+    </button>
+</div>
+        <!-- Hero Section -->
+        <section class="min-h-screen flex flex-col justify-center items-center px-6 text-center relative pt-8 pb-10">
+            
+            <!-- Hero Image -->
+            <div class="w-full max-w-4xl mb-10 animate-float">
+                <div class="relative mx-auto w-full max-w-lg h-64 md:h-80 rounded-2xl overflow-hidden shadow-2xl shadow-indigo-500/20 border border-white/10 group">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent z-10"></div>
+                    <img 
+                        src="./assets/imgs/img-hero.avif" 
+                        alt="Enterprise Data Dashboard & Architecture" 
+                        class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
+                    >
+                    <div class="absolute bottom-4 left-4 z-20 flex items-center gap-2">
+                        <span class="px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-xs font-mono text-indigo-300 border border-white/10">
+                            &lt;High-Performance Front-End /&gt;
+                        </span>
+                         <span class="px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-xs font-mono text-purple-300 border border-white/10">
+                            Data Viz
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto space-y-8">
+                <h1 data-en="I build web experiences that turn ideas into products." 
+                    data-es="Construyo experiencias web que convierten ideas en productos.">                  
+                </h1>
+
+                <h2
+                    class="text-xl md:text-2xl text-indigo-200 font-light max-w-3xl mx-auto"
+                    data-en="Front-End Developer specialized in React, Angular and modern web experiences that convert visitors into real business results."
+                    data-es="Desarrollador Front-End especializado en React, Angular y experiencias web modernas que convierten visitantes en resultados comerciales reales."  
+                >
+                </h2>
+                <p 
+                    class="text-slate-400 max-w-2xl mx-auto text-lg"
+                    data-en="I help startups and companies transform complex ideas into fast, scalable and beautiful web applications."
+                    data-es="Ayudo a startups y empresas a transformar ideas complejas en aplicaciones web rápidas, escalables y atractivas."
+                    >
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+                    <button 
+                        onclick="scrollToSection('services')"
+                        class="px-8 py-4 bg-indigo-600 hover:bg-indigo-500 text-white rounded-full font-semibold transition-all shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transform hover:scale-105 active:scale-95"
+                        data-en="Work with me"
+                        data-es="Trabajar conmigo"
+                    >
+                    </button>
+                    <button 
+                        onclick="scrollToSection('projects')"
+                        class="px-8 py-4 border border-slate-700 hover:border-slate-500 text-white rounded-full font-medium transition-all hover:bg-white/5 active:scale-95"
+                        data-en="View my projects"
+                        data-es="Ver mis proyectos"
+                    >
+                    </button>
+                </div>
+            </div>
+            <!-- Socials -->
+            <div class="flex justify-center gap-6 mt-6 text-slate-400 text-lg">
+                <a href="https://www.linkedin.com/in/leonvelasco" 
+                    class="hover:text-white transition-colors"
+                    target="_blank">
+                    LinkedIn
+                </a>
+
+                <a href="https://github.com/Leon-brand" 
+                    class="hover:text-white transition-colors"
+                    target="_blank">
+                    GitHub
+                </a>
+
+                <a href="mailto:gotama8484@gmail.com" 
+                    class="hover:text-white transition-colors">
+                    Email
+                </a>
+            </div>
+        </section>
+        <!-- About Section -->
+        <section class="py-16 px-6 max-w-7xl mx-auto" id="about">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="space-y-6">
+                    <h3 class="text-indigo-400 font-semibold tracking-wider uppercase text-sm" data-en="About Me" data-es="Acerca de mi"></h3>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white" data-en="Hi, I’m León." data-es="Hola, soy León."></h2>
+                    <p 
+                        class="text-lg leading-relaxed"
+                        data-en="I’m a Front-End Developer with 5+ years of experience creating web applications for financial and high-impact products."   
+                        data-es="Soy un Desarrollador Front-End con 5+ años de experiencia creando aplicaciones web para productos financieros y de alta impacto."
+                    >   
+                    </p>
+                    <p 
+                        class="text-lg leading-relaxed"
+                        data-en="I specialize in turning business requirements into clean, fast and scalable user experiences."
+                        data-es="Soy especializado en convertir las necesidades comerciales en experiencias de usuario limpias, rápidas y escalables."    
+                    >
+                    </p>
+                    <p 
+                        class="text-lg leading-relaxed text-white font-medium"
+                        data-en="I focus on performance, usability and real-world results."
+                        data-es="Me enfoco en la performance, la usabilidad y los resultados reales."
+                    >                        
+                    </p>
+                </div>
+                
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="glass p-6 rounded-2xl border border-white/10 transition-card hover:border-indigo-500/30">
+                        <div class="text-4xl font-bold text-white mb-2">5+</div>
+                        <div class="text-slate-400" data-en="Years Experience" data-es="Años de experiencia"></div>
+                    </div>
+                    <div class="glass p-6 rounded-2xl border border-white/10 transition-card hover:border-indigo-500/30">
+                        <div class="h-10 w-10 text-indigo-400 mb-2">
+                            <i data-lucide="code-2" class="w-8 h-8"></i>
+                        </div>
+                        <div class="text-slate-200 font-semibold">React & Angular</div>
+                        <div class="text-slate-500 text-sm" data-en="Specialist" data-es="Especialista"></div>
+                    </div>
+                    <div class="glass p-6 rounded-2xl border border-white/10 transition-card hover:border-purple-500/30">
+                        <div class="h-10 w-10 text-purple-400 mb-2">
+                            <i data-lucide="trending-up" class="w-8 h-8"></i>
+                        </div>
+                        <div class="text-slate-200 font-semibold" data-en="Financial Products" data-es="Productos Financieros"></div>
+                        <div class="text-slate-500 text-sm" data-en="Experience" data-es="Experiencia"></div>
+                    </div>
+                    <div class="glass p-6 rounded-2xl border border-white/10 transition-card hover:border-blue-500/30">
+                        <div class="h-10 w-10 text-blue-400 mb-2">
+                            <i data-lucide="database" class="w-8 h-8"></i>
+                        </div>
+                        <div class="text-slate-200 font-semibold" data-en="API Integration" data-es="API Integration"></div>
+                        <div class="text-slate-500 text-sm" data-en="Expert" data-es="Experto"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-16 px-6 max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold text-white" data-en="What I Can Build For You" data-es="Qué puedo construir para ti"></h2>
+            </div>            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass glass-card p-8 rounded-3xl transition-all duration-300">
+                    <div class="w-12 h-12 bg-indigo-500/20 rounded-xl flex items-center justify-center text-indigo-400 mb-6">
+                        <i data-lucide="layout" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4" data-en="Web Applications" data-es="Aplicaciones Web"></h3>
+                    <p 
+                        class="text-slate-400 leading-relaxed"
+                        data-en="I build fast, scalable web applications using modern technologies designed for real business needs."
+                        data-es="Construyo aplicaciones web rápidas y escalables utilizando tecnologías modernas diseñadas para las necesidades comerciales reales."
+                    >   
+                    </p>
+                </div>
+
+                <div class="glass glass-card p-8 rounded-3xl transition-all duration-300">
+                    <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center text-purple-400 mb-6">
+                        <i data-lucide="mouse-pointer-2" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4" data-en="High Converting Landing Pages" data-es="Landing Pages de Alta Conversión"></h3>
+                    <p 
+                        class="text-slate-400 leading-relaxed mb-6"
+                        data-en="I design and develop landing pages optimized for conversion, focused on capturing leads and guiding users to action."
+                        data-es="Diseño y desarrollo landing pages optimizadas para la conversión, enfocadas en capturar leads y guiar a los usuarios hacia la acción."    
+                    >
+                        
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-sm text-slate-300">
+                            <i data-lucide="check" class="w-4 h-4 text-green-400 mr-3"></i>
+                            <p data-en=" Conversion-focused structure" data-es="Estructura enfocada en la conversión"></p>
+                        </li>
+                        <li class="flex items-center text-sm text-slate-300">
+                            <i data-lucide="check" class="w-4 h-4 text-green-400 mr-3"></i>
+                            <p data-en=" Optimized loading speed" data-es="Velocidad de carga optimizada"></p>
+                        </li>
+                        <li class="flex items-center text-sm text-slate-300">
+                            <i data-lucide="check" class="w-4 h-4 text-green-400 mr-3"></i>
+                            <p data-en=" Responsive design" data-es="Diseño responsive"></p>
+                        </li>
+                        <li class="flex items-center text-sm text-slate-300">
+                            <i data-lucide="check" class="w-4 h-4 text-green-400 mr-3"></i>
+                            <p data-en="SEO-friendly foundations" data-es="Fundamentos optimizados para SEO"></p>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="glass glass-card p-8 rounded-3xl transition-all duration-300">
+                    <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center text-blue-400 mb-6">
+                        <i data-lucide="server" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4" data-en="API Integration" data-es="Integración de API"></h3>
+                    <p 
+                        class="text-slate-400 leading-relaxed" 
+                        data-en="I connect your front-end with real-world back-ends and external services quickly and efficiently."
+                        data-es="Conecto tu front-end con back-ends y servicios externos reales de manera rápida y eficiente."
+                    >                        
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section  -->
+        <section id="projects" class="py-16 px-6 max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold text-white" data-en="Selected Projects" data-es="Proyectos Seleccionados"></h2>
+            </div>
+
+            <!-- Grid always visible -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <div class="group glass rounded-2xl overflow-hidden hover:border-indigo-500/50 transition-all duration-300">
+                    <div class="h-48 bg-gradient-to-br from-indigo-900 to-slate-800 group-hover:scale-105 transition-transform duration-500 flex items-center justify-center">
+                         <img src="./assets/imgs/wheater.PNG" alt="weather-desktop-app" class="h-48 w-full object-cover"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2" data-en="Weather Desktop App" data-es="Aplicación de Clima"></h3>
+                        <p 
+                            class="text-slate-400 text-sm mb-6"
+                            data-en="Modern weather dashboard with dynamic backgrounds and real-time data."
+                            data-es="Panel de clima moderno con fondo dinámico y datos en tiempo real."    
+                        >
+                        </p>
+                        <a 
+                            href="https://leon-brand.github.io/weather-desktop/"
+                            target="_blank"
+                            class="text-lg font-semibold text-indigo-400 hover:text-indigo-300
+                                    flex items-center gap-2 transition-colors"
+                        >
+                            <p data-en="View Project" data-es="Ver Proyecto"></p>                           
+                            <i data-lucide="arrow-right" class="w-6 h-6"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="group glass rounded-2xl overflow-hidden hover:border-purple-500/50 transition-all duration-300">
+                    <div class="h-48 bg-gradient-to-br from-purple-900 to-slate-800 group-hover:scale-105 transition-transform duration-500 flex items-center justify-center">
+                        <img src="./assets/imgs/project2.PNG" alt="taxes-management-demo" class="h-48 w-full object-cover"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2" data-en="Taxes Management Demo" data-es="Demo de Gestión de Impuestos"></h3>
+                        <p 
+                            class="text-slate-400 text-sm mb-6"
+                            data-en="Desktop application for managing and visualizing tax-related information (demo)."
+                            data-es="Aplicación de escritorio para gestionar y visualizar información de impuestos (demo)."
+                        >
+                        </p>
+                        <a 
+                            href="https://leon-brand.github.io/app-taxes-demo/#/login"
+                            target="_blank"
+                            class="text-lg font-semibold text-indigo-400 hover:text-indigo-300
+                                    flex items-center gap-2 transition-colors"
+                            >
+                            <p data-en="View Project" data-es="Ver Proyecto"></p>
+                            <i data-lucide="arrow-right" class="w-6 h-6"></i>
+                        </a>                        
+                    </div>
+                </div>
+
+                <div class="group glass rounded-2xl overflow-hidden hover:border-blue-500/50 transition-all duration-300">
+                    <div class="h-48 bg-gradient-to-br from-blue-900 to-slate-800 group-hover:scale-105 transition-transform duration-500 flex items-center justify-center">
+                        <img src="./assets/imgs/project3.PNG" alt="high-conversion-landing" class="h-48 w-full object-cover"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2" data-en="High Conversion Landing Page" data-es="Landing de Alta Conversión"></h3>
+                        <p 
+                            class="text-slate-400 text-sm mb-6"
+                            data-en="Fast, responsive landing page focused on lead generation and product clarity."
+                            data-es="Landing Page rápida, enfocada en la generación de leads y claridad del producto."    
+                        >
+                        </p>
+                        <a 
+                            href="https://leon-brand.github.io/landing-demo/#/"
+                            target="_blank"
+                            class="text-lg font-semibold text-indigo-400 hover:text-indigo-300
+                                    flex items-center gap-2 transition-colors"
+                            >
+                            <p data-en="View Project" data-es="Ver Proyecto"></p>
+                            <i data-lucide="arrow-right" class="w-6 h-6"></i>
+                        </a>                        
+                        
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Why Work With Me -->
+        <section class="py-16 px-6 max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-12" data-en="Why Work With Me" data-es="Porqué Trabajar Conmigo"></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                <div class="glass p-6 rounded-2xl flex items-start gap-4 hover:bg-white/5 transition-colors">
+                    <div class="mt-1 bg-green-500/10 p-2 rounded-full text-green-400">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p 
+                            class="text-slate-200 font-medium"
+                            data-en="I build interfaces that not only look good, but convert."
+                            data-es="Construyo interfaces que no solo bonitas, sino que conviertan."
+                        ></p>
+                    </div>
+                </div>
+                <div class="glass p-6 rounded-2xl flex items-start gap-4 hover:bg-white/5 transition-colors">
+                    <div class="mt-1 bg-green-500/10 p-2 rounded-full text-green-400">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p
+                            class="text-slate-200 font-medium"
+                            data-en="I simplify complex problems into clean user experiences."
+                            data-es="Simplifico problemas complejos en experiencias de usuario limpias."
+                        ></p>
+                    </div>
+                </div>
+                <div class="glass p-6 rounded-2xl flex items-start gap-4 hover:bg-white/5 transition-colors">
+                    <div class="mt-1 bg-green-500/10 p-2 rounded-full text-green-400">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p 
+                            class="text-slate-200 font-medium"
+                            data-en="I understand both business logic and technical architecture."
+                            data-es="Entiendo la lógica de negocio y la arquitectura tecnológica."
+                        ></p>
+                    </div>
+                </div>
+                <div class="glass p-6 rounded-2xl flex items-start gap-4 hover:bg-white/5 transition-colors">
+                    <div class="mt-1 bg-green-500/10 p-2 rounded-full text-green-400">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p 
+                            class="text-slate-200 font-medium"
+                            data-en="I deliver clean, scalable and production-ready code."
+                            data-es="Entrego código limpio, escalable y listo para producción."
+                        ></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-32 px-6 text-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-indigo-900/20 to-transparent pointer-events-none"></div>
+            <div class="relative z-10 max-w-3xl mx-auto">
+                <h2 class="text-4xl md:text-6xl font-bold text-white mb-6 tracking-tight"
+                    data-en="Let’s Build Something Powerful" data-es="Construyamos Algo Poderoso">
+                </h2>
+                <p 
+                    class="text-xl text-slate-400 mb-10"
+                    data-en="If you’re looking for a developer who understands business, users and technology — I’m ready."
+                    data-es="Buscas un desarrollador que entienda el negocio, usuarios y la tecnología — estoy listo."
+                >                    
+                </p>
+
+                <!-- Contact Form -->
+            <div      
+            class="glass glass-card p-8 rounded-3xl transition-all duration-300"          
+            >  
+                <form id="contact-form" class="grid gap-8">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_next" value="https://https://leon-brand.github.io/home-page/thanks.html">
+                    <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <label class="block text-white font-medium mb-2" data-en="Name*" data-es="Nombre*"></label>
+                        <input
+                        id="name"
+                        name="name"
+                        type="text"
+                        class="
+                            w-full px-4 py-3 rounded-xl 
+                            bg-white/10 border border-gray-100/10
+                            focus:border-[#d1d5dbb3] outline-none transition-all"
+                        data-en-placeholder="John Doe"
+                        data-es-placeholder="Tu nombre aqui"
+                        placeholder="John Doe"
+                        required
+                        />
+                    </div>
+
+                    <div>
+                        <label class="block text-white font-medium mb-2" data-en="Phone" data-es="Teléfono"></label>
+                        <input
+                        id="phone"
+                        name="phone"
+                        type="number"
+                        class="
+                            w-full px-4 py-3 rounded-xl 
+                            bg-white/10 border border-gray-100/10
+                            focus:border-[#d1d5dbb3] outline-none transition-all"
+                        data-en-placeholder="Your phone number"
+                        data-es-placeholder="Tu número aqui"    
+                        placeholder="Your phone number"         
+                        />
+                    </div>
+                    </div> 
+                    <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <label class="block text-white font-medium mb-2" data-en="Email*" data-es="Correo*"></label>
+                        <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        class="
+                            w-full px-4 py-3 rounded-xl 
+                            bg-white/10 border border-gray-100/10
+                            focus:border-[#d1d5dbb3] outline-none transition-all"
+                        data-en-placeholder="youremail@example.com"
+                        data-es-placeholder="tuemail@ejemplo.com"    
+                        placeholder="youremail@example.com"
+                        required
+                        />
+                    </div>
+                    <div>
+                        <label class="block text-white font-medium mb-2" data-en="Company" data-es="Empresa"></label>
+                        <input
+                        id="company"
+                        name="company"
+                        type="text"
+                        class="
+                            w-full px-4 py-3 rounded-xl 
+                            bg-white/10 border border-gray-100/10
+                            focus:border-[#d1d5dbb3] outline-none transition-all"
+                        data-en-placeholder="Your company name"
+                        data-es-placeholder="Nombre de tu empresa"    
+                        placeholder="Your company name"
+                        />
+                    </div>
+                    </div>
+                    <div>
+                    <label class="block text-white font-medium mb-2" data-en="Message" data-es="Mensaje"></label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="5"
+                        class="
+                            w-full px-4 py-3 rounded-xl 
+                            bg-white/10 border border-gray-100/10
+                            focus:border-[#d1d5dbb3] outline-none transition-all"
+                        data-en-placeholder="Send me a message and we’ll get back to you shortly."
+                        data-es-placeholder="Enviame un mensaje y te responderemos pronto."
+                        placeholder="Send me a message and we’ll get back to you shortly."
+                        maxlength="800"                     
+                    ></textarea>
+                    </div>
+                    <div class="text-center">
+                    <button
+                        type="submit"
+                        class="
+                        px-8 py-4 bg-indigo-600 hover:bg-indigo-500 text-white rounded-full font-semibold
+                        transition-all shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transform
+                        hover:scale-105 active:scale-95
+                        "
+                        data-en="Send Message"
+                        data-es="Enviar Mensaje"
+                    >                        
+                    </button>
+                    <p id="statusMsg" class="text-slate-300 mt-4 h-6"></p>
+                    </div>
+
+                </form>
+            </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-white/10 bg-slate-950/50 backdrop-blur-lg">
+        <div class="max-w-7xl mx-auto px-6 py-16">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-center md:text-left">
+                    <h3 class="text-2xl font-bold text-white">León Velasco</h3>
+                    <p class="text-slate-500">Front-End Developer</p>
+                    <p class="text-slate-500">gotama8484@gmail.com</p>
+                    <p class="text-slate-500">+52 55 17 97 77 48</p>
+                </div>
+                <div class="flex gap-6">
+                    <a href="https://www.linkedin.com/in/leonvelasco" class="text-slate-400 hover:text-white transition-colors" target="_blank">LinkedIn</a>
+                    <a href="https://github.com/Leon-brand" class="text-slate-400 hover:text-white transition-colors" target="_blank">GitHub</a>
+                    <a 
+                    href="https://mail.google.com/mail/?view=cm&fs=1&to=gotama8484@gmail.com&su=Contacto%20desde%20tu%20portafolio&body=Hola%20Leon," 
+                    target="_blank"
+                    class="text-slate-400 hover:text-white transition-colors">
+                    Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
